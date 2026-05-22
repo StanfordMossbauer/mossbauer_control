@@ -24,7 +24,7 @@ class K263:
         self.instrument.write(f"V{voltage}X")  #set voltage to 0
 
     def set_current_range(self):
-        self.instrument.write("R5X") #FOR 20nA
+        self.instrument.write("R6X") #R5X FOR 20nA, R6 for 200 nA 
     
     def set_current(self, current):
         self.instrument.write(f"V{current}X") #current is in amps format: 1.0E-09
