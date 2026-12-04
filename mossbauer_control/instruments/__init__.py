@@ -17,10 +17,12 @@ from .LK220 import LK220
 from .keithley_class import keithley
 from .DS360 import DS360
 from .K263 import K263
+from .K6220 import K6220
 from .bnc555 import bnc555
 from .SRSDC205 import dc205
 from .Yoctopuce import Yoctopuce
 #from .SRS830 import SRS830
 #from .SRS810 import SRS810
 from .SRS860 import SRS860
+from .AH2550A import AH2550A
 
