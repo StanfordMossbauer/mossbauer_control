@@ -45,9 +45,12 @@ class sql_writer:
 		# the new HE, HP, HT , mode; 
 		try:
 			self.conn.ping(reconnect=True, attempts=1, delay=0)
-		except Exception:
-			self.conn.reconnect(attempts=3, delay=1)
-			self.cur = self.conn.cursor()
+		except Exception as e:
+			try:
+				self.conn.reconnect(attempts=3, delay=1)
+				self.cur = self.conn.cursor()
+			except Exception as e:
+				return
 
 		sql = (f"INSERT INTO `{self.table}` "
 			   "(`TIME`,`rtd_diff`,`rtd_abs`,`rtd_voltage_set`,`sp_current_set`,`sp_strain`,`Vpp_set`, `f_set`, `A`, `phi`, `f`, `H`, `P`, `T`, `T_cam`, `H_room`, `P_room` , `T_room`, `mode`,`block_number`) "
