@@ -1,0 +1,475 @@
+{
+  "__inputs": [
+    {
+      "name": "DS_MYSQL",
+      "label": "MySQL (slowcontrol)",
+      "description": "the MySQL data source for database slowcontrol",
+      "type": "datasource",
+      "pluginId": "mysql",
+      "pluginName": "MySQL"
+    }
+  ],
+  "__requires": [
+    {
+      "type": "datasource",
+      "id": "mysql",
+      "name": "MySQL",
+      "version": "1.0.0"
+    },
+    {
+      "type": "panel",
+      "id": "timeseries",
+      "name": "Time series",
+      "version": ""
+    },
+    {
+      "type": "panel",
+      "id": "stat",
+      "name": "Stat",
+      "version": ""
+    }
+  ],
+  "title": "HORUS V2 RTD calibration",
+  "uid": "horus-v2-rtd-calib",
+  "tags": [
+    "HORUS",
+    "RTD"
+  ],
+  "description": "slowcontrol.rtd_calib, written by scripts/HORUS_v2/calibration/RTD/rtd_logger.py",
+  "editable": true,
+  "graphTooltip": 1,
+  "timezone": "browser",
+  "refresh": "10s",
+  "schemaVersion": 39,
+  "version": 1,
+  "time": {
+    "from": "now-6h",
+    "to": "now"
+  },
+  "timepicker": {},
+  "templating": {
+    "list": []
+  },
+  "annotations": {
+    "list": []
+  },
+  "links": [],
+  "panels": [
+    {
+      "id": 1,
+      "type": "timeseries",
+      "title": "Absolute RTD: rtd_abs / V_DC205",
+      "description": "rtd_abs (2182A ch 2) divided by the DC205 setpoint, which removes the +/- flips; averaged over the panel resolution. Raw bridge ratio, not yet converted to temperature. 23 Oct: -8.91 mV/V; 2 Dec: -6.66 mV/V.",
+      "datasource": {
+        "type": "mysql",
+        "uid": "${DS_MYSQL}"
+      },
+      "interval": "1s",
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 20,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "suffix: mV/V",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 0,
+            "showPoints": "never",
+            "spanNulls": false,
+            "insertNulls": 60000,
+            "lineInterpolation": "linear"
+          },
+          "decimals": 4
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "showLegend": false,
+          "displayMode": "list",
+          "placement": "bottom",
+          "calcs": []
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "mysql",
+            "uid": "${DS_MYSQL}"
+          },
+          "editorMode": "code",
+          "format": "time_series",
+          "rawQuery": true,
+          "rawSql": "SELECT MIN(`TIME`) AS time, AVG(`rtd_abs_V` / `V_dc205_V`) * 1e3 AS \"rtd_abs / V\"\nFROM `slowcontrol`.`rtd_calib`\nWHERE `TIME` BETWEEN TIMESTAMPADD(SECOND, $__unixEpochFrom(), '1970-01-01') AND TIMESTAMPADD(SECOND, $__unixEpochTo(), '1970-01-01') AND `V_dc205_V` <> 0\nGROUP BY `run`, FLOOR(`t_s` * 1000 / $__interval_ms)\nORDER BY time"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "Latest reading",
+      "datasource": {
+        "type": "mysql",
+        "uid": "${DS_MYSQL}"
+      },
+      "gridPos": {
+        "x": 20,
+        "y": 0,
+        "w": 4,
+        "h": 16
+      },
+      "description": "Newest row in the time range: run name, DC205 setpoint, and both RTDs divided by the setpoint.",
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "text"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "DC205"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "volt"
+              },
+              {
+                "id": "decimals",
+                "value": 0
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "rtd_abs / V"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "suffix: mV/V"
+              },
+              {
+                "id": "decimals",
+                "value": 4
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "rtd_diff / V"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "suffix: uV/V"
+              },
+              {
+                "id": "decimals",
+                "value": 2
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "/^(run|DC205|rtd_abs / V|rtd_diff / V)$/",
+          "values": false
+        },
+        "colorMode": "none",
+        "graphMode": "none",
+        "textMode": "value_and_name",
+        "justifyMode": "center",
+        "orientation": "vertical",
+        "wideLayout": true,
+        "showPercentChange": false
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "mysql",
+            "uid": "${DS_MYSQL}"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT `TIME` AS time, `run`, `V_dc205_V` AS \"DC205\",\n  `rtd_abs_V` / `V_dc205_V` * 1e3 AS \"rtd_abs / V\", `rtd_diff_V` / `V_dc205_V` * 1e6 AS \"rtd_diff / V\"\nFROM `slowcontrol`.`rtd_calib`\nWHERE `TIME` BETWEEN TIMESTAMPADD(SECOND, $__unixEpochFrom(), '1970-01-01') AND TIMESTAMPADD(SECOND, $__unixEpochTo(), '1970-01-01') AND `V_dc205_V` <> 0\nORDER BY `TIME` DESC\nLIMIT 1"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "type": "timeseries",
+      "title": "Differential RTD: rtd_diff / V_DC205",
+      "description": "rtd_diff (2182A ch 1) divided by the DC205 setpoint; averaged over the panel resolution. The 2182A offset (~0.1 uV) adds ~+/-0.5% alternating with the 20 s flips; it averages out over 40 s or more. Not yet converted to a temperature difference. 23 Oct: -11.5 uV/V; 2 Dec: -9.8 uV/V.",
+      "datasource": {
+        "type": "mysql",
+        "uid": "${DS_MYSQL}"
+      },
+      "interval": "1s",
+      "gridPos": {
+        "x": 0,
+        "y": 8,
+        "w": 20,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "suffix: uV/V",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 0,
+            "showPoints": "never",
+            "spanNulls": false,
+            "insertNulls": 60000,
+            "lineInterpolation": "linear"
+          },
+          "decimals": 2
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "showLegend": false,
+          "displayMode": "list",
+          "placement": "bottom",
+          "calcs": []
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "mysql",
+            "uid": "${DS_MYSQL}"
+          },
+          "editorMode": "code",
+          "format": "time_series",
+          "rawQuery": true,
+          "rawSql": "SELECT MIN(`TIME`) AS time, AVG(`rtd_diff_V` / `V_dc205_V`) * 1e6 AS \"rtd_diff / V\"\nFROM `slowcontrol`.`rtd_calib`\nWHERE `TIME` BETWEEN TIMESTAMPADD(SECOND, $__unixEpochFrom(), '1970-01-01') AND TIMESTAMPADD(SECOND, $__unixEpochTo(), '1970-01-01') AND `V_dc205_V` <> 0\nGROUP BY `run`, FLOOR(`t_s` * 1000 / $__interval_ms)\nORDER BY time"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "type": "timeseries",
+      "title": "Raw 2182A readings",
+      "description": "Every reading, not averaged: square waves following the DC205 flips (rtd_abs left axis, rtd_diff right axis). Not averaged because + and - readings would cancel, so keep the time range to a few hours.",
+      "datasource": {
+        "type": "mysql",
+        "uid": "${DS_MYSQL}"
+      },
+      "interval": "1s",
+      "gridPos": {
+        "x": 0,
+        "y": 16,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "volt",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 0,
+            "showPoints": "never",
+            "spanNulls": false,
+            "insertNulls": 60000,
+            "lineInterpolation": "stepAfter"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "rtd_abs"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "orange"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "rtd_diff"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "blue"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "rtd_diff"
+            },
+            "properties": [
+              {
+                "id": "custom.axisPlacement",
+                "value": "right"
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "legend": {
+          "showLegend": true,
+          "displayMode": "list",
+          "placement": "bottom",
+          "calcs": []
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "mysql",
+            "uid": "${DS_MYSQL}"
+          },
+          "editorMode": "code",
+          "format": "time_series",
+          "rawQuery": true,
+          "rawSql": "SELECT `TIME` AS time, `rtd_abs_V` AS \"rtd_abs\", `rtd_diff_V` AS \"rtd_diff\"\nFROM `slowcontrol`.`rtd_calib`\nWHERE `TIME` BETWEEN TIMESTAMPADD(SECOND, $__unixEpochFrom(), '1970-01-01') AND TIMESTAMPADD(SECOND, $__unixEpochTo(), '1970-01-01')\nORDER BY `TIME`"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "type": "timeseries",
+      "title": "Temperature (Yoctopuce)",
+      "description": "Setup (METEOMK2-2F75D7) and room (METEOMK2-2F75B1); empty for runs with --no-yocto.",
+      "datasource": {
+        "type": "mysql",
+        "uid": "${DS_MYSQL}"
+      },
+      "interval": "1s",
+      "gridPos": {
+        "x": 12,
+        "y": 16,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "celsius",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 0,
+            "showPoints": "never",
+            "spanNulls": false,
+            "insertNulls": 60000,
+            "lineInterpolation": "linear"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "setup"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "blue"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "room"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "orange"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "legend": {
+          "showLegend": true,
+          "displayMode": "list",
+          "placement": "bottom",
+          "calcs": []
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "mysql",
+            "uid": "${DS_MYSQL}"
+          },
+          "editorMode": "code",
+          "format": "time_series",
+          "rawQuery": true,
+          "rawSql": "SELECT MIN(`TIME`) AS time, AVG(`T_setup_C`) AS \"setup\", AVG(`T_room_C`) AS \"room\"\nFROM `slowcontrol`.`rtd_calib`\nWHERE `TIME` BETWEEN TIMESTAMPADD(SECOND, $__unixEpochFrom(), '1970-01-01') AND TIMESTAMPADD(SECOND, $__unixEpochTo(), '1970-01-01')\nGROUP BY `run`, FLOOR(`t_s` * 1000 / $__interval_ms)\nORDER BY time"
+        }
+      ]
+    }
+  ]
+}

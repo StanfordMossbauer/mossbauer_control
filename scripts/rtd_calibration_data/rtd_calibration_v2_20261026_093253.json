@@ -1,0 +1,24 @@
+{
+  "levels": [
+    1,
+    2,
+    3,
+    4,
+    6,
+    8
+  ],
+  "vref": 0.5,
+  "cycles": 3,
+  "hold": 120,
+  "hold_ref": 60,
+  "hold_zero": 90,
+  "period": 1.0,
+  "seed": 0,
+  "no_shuffle": false,
+  "vmax": 8.0,
+  "final_voltage": 2.0,
+  "dry_run": false,
+  "outdir": "C:\\Users\\mossbauer\\Documents\\mossbauer_control\\scripts\\rtd_calibration_data",
+  "start_local": "2026-10-26T09:32:53.528092",
+  "n_steps": 127
+}

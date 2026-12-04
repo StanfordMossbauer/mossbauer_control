@@ -1,0 +1,493 @@
+[run] 20261203_194300_capcalib_12h  (log: C:\Users\mossbauer\Documents\mossbauer_control\scripts\HORUS_v2\calibration\piezos\cap_bridge\data\20261203_194300_capcalib_12h_log.txt)
+[curve] 20261203_175333_capcurve_fit.json: poly2, measured 300-400 um (used 290-410 um), dC/dd at 350 um = -0.4118 fF/um
+NOTE: open-loop capacitor drive -- piezo must start discharged (~0 V)
+NOTE: strain gauge is supplied 4 V (set by hand on the supply)
+[drive] 600 s at 0 A, then 70 cycles of +100 nA for 300 s, -100 nA for 300 s back to back, then 600 s at 0 A (12.00 h in all)
+[drive] C = 0.6 uF: 0 -> ~50.0 V and back each cycle; compliance 55 V
+[check] reading 1/4: C= 1.1914857   PF L=-0.0585744   NS V= 15.0     V  (5.00 s) -> gap 349.001 um
+[check] reading 2/4: C= 1.1914769   PF L=-0.058612    NS V= 15.0     V  (5.01 s) -> gap 349.022 um
+[check] reading 3/4: C= 1.1914857   PF L=-0.058599    NS V= 15.0     V  (5.01 s) -> gap 349.001 um
+[check] reading 4/4: C= 1.1914836   PF L=-0.058553    NS V= 15.0     V  (5.01 s) -> gap 349.006 um
+[check] bridge OK: C = 1.1914830 pF (spread 8.8 aF), gap 349.008 um, 5.01 s per reading at AVERAGE 7
+[test] C = 1.1914851 pF -> gap 349.003 um, strain -3.21281 mV  (5.01 s per reading; bridge AVERAGE 7, 15 V)
+[test] T setup 23.510 C, T room 25.390 C
+[drive] 6220 range 200 nA
+[drive] 0 A from t = 0 s  (2026-12-04T03:43:27.617838+00:00); cycles from t = 600 s, end at t ~ 43200 s
+[    2.5 s, rest before (0 A)] I +0 nA, piezo ~ 0.00 V, C 1.1914950 pF, gap 348.979 um, strain -3.20059 mV
+[  167.5 s, rest before (0 A)] I +0 nA, piezo ~ 0.00 V, C 1.1915050 pF, gap 348.954 um, strain -3.20051 mV
+[  332.5 s, rest before (0 A)] I +0 nA, piezo ~ 0.00 V, C 1.1915000 pF, gap 348.966 um, strain -3.19989 mV
+[  497.5 s, rest before (0 A)] I +0 nA, piezo ~ 0.00 V, C 1.1915070 pF, gap 348.949 um, strain -3.20039 mV
+[drive] cycle 1/70: +100 nA at t = 600.00 s, piezo ~0.00 V
+[  673.5 s, cycle 1/70] I +100 nA, piezo ~12.25 V, C 1.1916730 pF, gap 348.547 um, strain -3.00205 mV
+[  838.5 s, cycle 1/70] I +100 nA, piezo ~39.75 V, C 1.1920410 pF, gap 347.655 um, strain -2.52781 mV
+[drive] cycle 1/70: -100 nA at t = 900.00 s, piezo ~50.00 V
+[ 1009.0 s, cycle 1/70] I -100 nA, piezo ~31.83 V, C 1.1919140 pF, gap 347.963 um, strain -2.65670 mV
+[ 1174.0 s, cycle 1/70] I -100 nA, piezo ~ 4.33 V, C 1.1915450 pF, gap 348.857 um, strain -3.12433 mV
+[drive] cycle 2/70: +100 nA at t = 1200.01 s, piezo ~-0.00 V
+[cycle 1/70] factor up -0.13546, down -0.13104, mean -0.13325 mV/um/V;  T setup 23.501 C, gap 348.150 um
+[ 1350.0 s, cycle 2/70] I +100 nA, piezo ~25.00 V, C 1.1918580 pF, gap 348.098 um, strain -2.78667 mV
+[drive] cycle 2/70: -100 nA at t = 1500.01 s, piezo ~50.00 V
+[ 1520.5 s, cycle 2/70] I -100 nA, piezo ~46.58 V, C 1.1921460 pF, gap 347.401 um, strain -2.39520 mV
+[ 1685.5 s, cycle 2/70] I -100 nA, piezo ~19.08 V, C 1.1917620 pF, gap 348.331 um, strain -2.87706 mV
+[drive] cycle 3/70: +100 nA at t = 1800.01 s, piezo ~-0.00 V
+[cycle 2/70] factor up -0.12818, down -0.13269, mean -0.13044 mV/um/V;  T setup 23.515 C, gap 348.104 um
+[ 1861.5 s, cycle 3/70] I +100 nA, piezo ~10.25 V, C 1.1916580 pF, gap 348.583 um, strain -3.03833 mV
+[ 2026.5 s, cycle 3/70] I +100 nA, piezo ~37.75 V, C 1.1920240 pF, gap 347.696 um, strain -2.56400 mV
+[drive] cycle 3/70: -100 nA at t = 2100.02 s, piezo ~50.00 V
+[ 2197.0 s, cycle 3/70] I -100 nA, piezo ~33.83 V, C 1.1919790 pF, gap 347.805 um, strain -2.62232 mV
+[ 2362.0 s, cycle 3/70] I -100 nA, piezo ~ 6.33 V, C 1.1916070 pF, gap 348.707 um, strain -3.09357 mV
+[drive] cycle 4/70: +100 nA at t = 2400.02 s, piezo ~-0.00 V
+[cycle 3/70] factor up -0.13238, down -0.13141, mean -0.13189 mV/um/V;  T setup 23.521 C, gap 348.092 um
+[ 2538.0 s, cycle 4/70] I +100 nA, piezo ~23.00 V, C 1.1918520 pF, gap 348.113 um, strain -2.82164 mV
+[drive] cycle 4/70: -100 nA at t = 2700.02 s, piezo ~50.00 V
+[ 2708.5 s, cycle 4/70] I -100 nA, piezo ~48.59 V, C 1.1922050 pF, gap 347.258 um, strain -2.36070 mV
+[ 2873.5 s, cycle 4/70] I -100 nA, piezo ~21.09 V, C 1.1918125 pF, gap 348.209 um, strain -2.84322 mV
+[drive] cycle 5/70: +100 nA at t = 3000.03 s, piezo ~-0.00 V
+[cycle 4/70] factor up -0.12681, down -0.13120, mean -0.12901 mV/um/V;  T setup 23.511 C, gap 348.042 um
+[ 3044.0 s, cycle 5/70] I +100 nA, piezo ~ 7.33 V, C 1.1916650 pF, gap 348.566 um, strain -3.08848 mV
+[ 3209.0 s, cycle 5/70] I +100 nA, piezo ~34.83 V, C 1.1919840 pF, gap 347.793 um, strain -2.61660 mV
+[drive] cycle 5/70: -100 nA at t = 3300.03 s, piezo ~50.00 V
+[ 3379.5 s, cycle 5/70] I -100 nA, piezo ~36.75 V, C 1.1919880 pF, gap 347.783 um, strain -2.57203 mV
+[ 3544.5 s, cycle 5/70] I -100 nA, piezo ~ 9.25 V, C 1.1916240 pF, gap 348.666 um, strain -3.04455 mV
+[drive] cycle 6/70: +100 nA at t = 3600.03 s, piezo ~-0.00 V
+[cycle 5/70] factor up -0.14756, down -0.13362, mean -0.14059 mV/um/V;  T setup 23.514 C, gap 348.102 um
+[ 3715.0 s, cycle 6/70] I +100 nA, piezo ~19.16 V, C 1.1917520 pF, gap 348.355 um, strain -2.88719 mV
+[ 3880.0 s, cycle 6/70] I +100 nA, piezo ~46.66 V, C 1.1921410 pF, gap 347.413 um, strain -2.40889 mV
+[drive] cycle 6/70: -100 nA at t = 3900.04 s, piezo ~50.00 V
+[ 4056.0 s, cycle 6/70] I -100 nA, piezo ~24.00 V, C 1.1918300 pF, gap 348.166 um, strain -2.79408 mV
+[drive] cycle 7/70: +100 nA at t = 4200.04 s, piezo ~-0.00 V
+[cycle 6/70] factor up -0.12984, down -0.12741, mean -0.12863 mV/um/V;  T setup 23.522 C, gap 348.138 um
+[ 4226.5 s, cycle 7/70] I +100 nA, piezo ~ 4.41 V, C 1.1915780 pF, gap 348.777 um, strain -3.13743 mV
+[ 4391.5 s, cycle 7/70] I +100 nA, piezo ~31.91 V, C 1.1919630 pF, gap 347.844 um, strain -2.66784 mV
+[drive] cycle 7/70: -100 nA at t = 4500.04 s, piezo ~50.00 V
+[ 4567.5 s, cycle 7/70] I -100 nA, piezo ~38.75 V, C 1.1920410 pF, gap 347.655 um, strain -2.53657 mV
+[ 4732.5 s, cycle 7/70] I -100 nA, piezo ~11.25 V, C 1.1916650 pF, gap 348.566 um, strain -3.01084 mV
+[drive] cycle 8/70: +100 nA at t = 4800.05 s, piezo ~-0.00 V
+[cycle 7/70] factor up -0.12660, down -0.12801, mean -0.12730 mV/um/V;  T setup 23.531 C, gap 348.104 um
+[ 4903.0 s, cycle 8/70] I +100 nA, piezo ~17.16 V, C 1.1917640 pF, gap 348.326 um, strain -2.92314 mV
+[ 5068.0 s, cycle 8/70] I +100 nA, piezo ~44.66 V, C 1.1921420 pF, gap 347.410 um, strain -2.44433 mV
+[drive] cycle 8/70: -100 nA at t = 5100.05 s, piezo ~50.00 V
+[ 5244.0 s, cycle 8/70] I -100 nA, piezo ~26.00 V, C 1.1918700 pF, gap 348.069 um, strain -2.76021 mV
+[drive] cycle 9/70: +100 nA at t = 5400.05 s, piezo ~-0.00 V
+[cycle 8/70] factor up -0.13047, down -0.13009, mean -0.13028 mV/um/V;  T setup 23.532 C, gap 348.076 um
+[ 5414.5 s, cycle 9/70] I +100 nA, piezo ~ 2.41 V, C 1.1915700 pF, gap 348.797 um, strain -3.17098 mV
+[ 5579.5 s, cycle 9/70] I +100 nA, piezo ~29.91 V, C 1.1919470 pF, gap 347.883 um, strain -2.70264 mV
+[drive] cycle 9/70: -100 nA at t = 5700.06 s, piezo ~50.00 V
+[ 5755.5 s, cycle 9/70] I -100 nA, piezo ~40.76 V, C 1.1920731 pF, gap 347.577 um, strain -2.50139 mV
+[ 5920.5 s, cycle 9/70] I -100 nA, piezo ~13.26 V, C 1.1916960 pF, gap 348.491 um, strain -2.97799 mV
+[drive] cycle 10/70: +100 nA at t = 6000.06 s, piezo ~-0.00 V
+[cycle 9/70] factor up -0.13419, down -0.12987, mean -0.13203 mV/um/V;  T setup 23.509 C, gap 348.082 um
+[ 6091.0 s, cycle 10/70] I +100 nA, piezo ~15.15 V, C 1.1917250 pF, gap 348.421 um, strain -2.95649 mV
+[ 6256.0 s, cycle 10/70] I +100 nA, piezo ~42.65 V, C 1.1921270 pF, gap 347.447 um, strain -2.47977 mV
+[drive] cycle 10/70: -100 nA at t = 6300.06 s, piezo ~50.00 V
+[ 6426.5 s, cycle 10/70] I -100 nA, piezo ~28.92 V, C 1.1919140 pF, gap 347.963 um, strain -2.70966 mV
+[ 6591.5 s, cycle 10/70] I -100 nA, piezo ~ 1.42 V, C 1.1915600 pF, gap 348.821 um, strain -3.17546 mV
+[drive] cycle 11/70: +100 nA at t = 6600.07 s, piezo ~-0.00 V
+[cycle 10/70] factor up -0.12644, down -0.12967, mean -0.12805 mV/um/V;  T setup 23.525 C, gap 348.061 um
+[ 6762.0 s, cycle 11/70] I +100 nA, piezo ~26.99 V, C 1.1919060 pF, gap 347.982 um, strain -2.75358 mV
+[drive] cycle 11/70: -100 nA at t = 6900.07 s, piezo ~50.00 V
+[ 6932.5 s, cycle 11/70] I -100 nA, piezo ~44.59 V, C 1.1921450 pF, gap 347.403 um, strain -2.43145 mV
+[ 7097.5 s, cycle 11/70] I -100 nA, piezo ~17.09 V, C 1.1917810 pF, gap 348.285 um, strain -2.91403 mV
+[drive] cycle 12/70: +100 nA at t = 7200.08 s, piezo ~-0.00 V
+[cycle 11/70] factor up -0.13255, down -0.13644, mean -0.13450 mV/um/V;  T setup 23.536 C, gap 348.024 um
+[ 7273.5 s, cycle 12/70] I +100 nA, piezo ~12.23 V, C 1.1917160 pF, gap 348.443 um, strain -3.00632 mV
+[ 7438.5 s, cycle 12/70] I +100 nA, piezo ~39.73 V, C 1.1920990 pF, gap 347.515 um, strain -2.53131 mV
+[drive] cycle 12/70: -100 nA at t = 7500.08 s, piezo ~50.00 V
+[ 7609.0 s, cycle 12/70] I -100 nA, piezo ~31.84 V, C 1.1919910 pF, gap 347.776 um, strain -2.65850 mV
+[ 7774.0 s, cycle 12/70] I -100 nA, piezo ~ 4.34 V, C 1.1916100 pF, gap 348.700 um, strain -3.12715 mV
+[drive] cycle 13/70: +100 nA at t = 7800.08 s, piezo ~-0.00 V
+[cycle 12/70] factor up -0.13025, down -0.12875, mean -0.12950 mV/um/V;  T setup 23.543 C, gap 347.997 um
+[ 7950.0 s, cycle 13/70] I +100 nA, piezo ~24.98 V, C 1.1919110 pF, gap 347.970 um, strain -2.78853 mV
+[drive] cycle 13/70: -100 nA at t = 8100.09 s, piezo ~50.00 V
+[ 8120.5 s, cycle 13/70] I -100 nA, piezo ~46.59 V, C 1.1922060 pF, gap 347.255 um, strain -2.39774 mV
+[ 8285.5 s, cycle 13/70] I -100 nA, piezo ~19.09 V, C 1.1918120 pF, gap 348.210 um, strain -2.87981 mV
+[drive] cycle 14/70: +100 nA at t = 8400.09 s, piezo ~-0.00 V
+[cycle 13/70] factor up -0.12827, down -0.12767, mean -0.12797 mV/um/V;  T setup 23.543 C, gap 347.976 um
+[ 8461.5 s, cycle 14/70] I +100 nA, piezo ~10.23 V, C 1.1917090 pF, gap 348.460 um, strain -3.04067 mV
+[ 8626.5 s, cycle 14/70] I +100 nA, piezo ~37.73 V, C 1.1921020 pF, gap 347.507 um, strain -2.56697 mV
+[drive] cycle 14/70: -100 nA at t = 8700.09 s, piezo ~50.00 V
+[ 8797.0 s, cycle 14/70] I -100 nA, piezo ~33.84 V, C 1.1920360 pF, gap 347.667 um, strain -2.62431 mV
+[ 8962.0 s, cycle 14/70] I -100 nA, piezo ~ 6.34 V, C 1.1917210 pF, gap 348.431 um, strain -3.09474 mV
+[drive] cycle 15/70: +100 nA at t = 9000.10 s, piezo ~-0.01 V
+[cycle 14/70] factor up -0.12566, down -0.14565, mean -0.13566 mV/um/V;  T setup 23.541 C, gap 347.905 um
+[ 9138.0 s, cycle 15/70] I +100 nA, piezo ~22.98 V, C 1.1919740 pF, gap 347.817 um, strain -2.82353 mV
+[drive] cycle 15/70: -100 nA at t = 9300.10 s, piezo ~50.00 V
+[ 9308.5 s, cycle 15/70] I -100 nA, piezo ~48.59 V, C 1.1922950 pF, gap 347.040 um, strain -2.36227 mV
+[ 9473.5 s, cycle 15/70] I -100 nA, piezo ~21.09 V, C 1.1918980 pF, gap 348.002 um, strain -2.84444 mV
+[drive] cycle 16/70: +100 nA at t = 9600.10 s, piezo ~-0.01 V
+[cycle 15/70] factor up -0.13066, down -0.12790, mean -0.12928 mV/um/V;  T setup 23.530 C, gap 347.817 um
+[ 9644.0 s, cycle 16/70] I +100 nA, piezo ~ 7.31 V, C 1.1917240 pF, gap 348.423 um, strain -3.08953 mV
+[ 9809.0 s, cycle 16/70] I +100 nA, piezo ~34.81 V, C 1.1921070 pF, gap 347.495 um, strain -2.61784 mV
+[drive] cycle 16/70: -100 nA at t = 9900.11 s, piezo ~49.99 V
+[ 9979.5 s, cycle 16/70] I -100 nA, piezo ~36.76 V, C 1.1921410 pF, gap 347.413 um, strain -2.57307 mV
+[10144.5 s, cycle 16/70] I -100 nA, piezo ~ 9.26 V, C 1.1917600 pF, gap 348.336 um, strain -3.04516 mV
+[drive] cycle 17/70: +100 nA at t = 10200.11 s, piezo ~-0.01 V
+[cycle 16/70] factor up -0.12772, down -0.12990, mean -0.12881 mV/um/V;  T setup 23.532 C, gap 347.824 um
+[10315.0 s, cycle 17/70] I +100 nA, piezo ~19.14 V, C 1.1919070 pF, gap 347.980 um, strain -2.88955 mV
+[10480.0 s, cycle 17/70] I +100 nA, piezo ~46.64 V, C 1.1922930 pF, gap 347.045 um, strain -2.40967 mV
+[drive] cycle 17/70: -100 nA at t = 10500.11 s, piezo ~49.99 V
+[10656.0 s, cycle 17/70] I -100 nA, piezo ~24.01 V, C 1.1919460 pF, gap 347.885 um, strain -2.79505 mV
+[drive] cycle 18/70: +100 nA at t = 10800.11 s, piezo ~-0.01 V
+[cycle 17/70] factor up -0.12804, down -0.13085, mean -0.12944 mV/um/V;  T setup 23.544 C, gap 347.810 um
+[10826.5 s, cycle 18/70] I +100 nA, piezo ~ 4.39 V, C 1.1917070 pF, gap 348.464 um, strain -3.13874 mV
+[10991.5 s, cycle 18/70] I +100 nA, piezo ~31.89 V, C 1.1920730 pF, gap 347.578 um, strain -2.66901 mV
+[drive] cycle 18/70: -100 nA at t = 11100.12 s, piezo ~49.99 V
+[11167.5 s, cycle 18/70] I -100 nA, piezo ~38.76 V, C 1.1921670 pF, gap 347.350 um, strain -2.53741 mV
+[11332.5 s, cycle 18/70] I -100 nA, piezo ~11.26 V, C 1.1918110 pF, gap 348.212 um, strain -3.01309 mV
+[drive] cycle 19/70: +100 nA at t = 11400.12 s, piezo ~-0.01 V
+[cycle 18/70] factor up -0.13547, down -0.13551, mean -0.13549 mV/um/V;  T setup 23.541 C, gap 347.794 um
+[11503.0 s, cycle 19/70] I +100 nA, piezo ~17.14 V, C 1.1918730 pF, gap 348.062 um, strain -2.92315 mV
+[11668.0 s, cycle 19/70] I +100 nA, piezo ~44.64 V, C 1.1922590 pF, gap 347.127 um, strain -2.44572 mV
+[drive] cycle 19/70: -100 nA at t = 11700.12 s, piezo ~49.99 V
+[11844.0 s, cycle 19/70] I -100 nA, piezo ~26.01 V, C 1.1920090 pF, gap 347.733 um, strain -2.76032 mV
+[drive] cycle 20/70: +100 nA at t = 12000.13 s, piezo ~-0.01 V
+[cycle 19/70] factor up -0.13064, down -0.11011, mean -0.12037 mV/um/V;  T setup 23.547 C, gap 347.748 um
+[12014.5 s, cycle 20/70] I +100 nA, piezo ~ 2.39 V, C 1.1922330 pF, gap 347.190 um, strain -3.17252 mV
+[12179.5 s, cycle 20/70] I +100 nA, piezo ~29.89 V, C 1.1925810 pF, gap 346.348 um, strain -2.70381 mV
+[drive] cycle 20/70: -100 nA at t = 12300.13 s, piezo ~49.99 V
+[12355.5 s, cycle 20/70] I -100 nA, piezo ~40.76 V, C 1.1927510 pF, gap 345.937 um, strain -2.50179 mV
+[12520.5 s, cycle 20/70] I -100 nA, piezo ~13.26 V, C 1.1924180 pF, gap 346.742 um, strain -2.97925 mV
+[drive] cycle 21/70: +100 nA at t = 12600.13 s, piezo ~-0.01 V
+[cycle 20/70] factor up -0.12361, down -0.13523, mean -0.12942 mV/um/V;  T setup 23.549 C, gap 346.472 um
+[12691.0 s, cycle 21/70] I +100 nA, piezo ~15.14 V, C 1.1924550 pF, gap 346.653 um, strain -2.95826 mV
+[12856.0 s, cycle 21/70] I +100 nA, piezo ~42.64 V, C 1.1928790 pF, gap 345.627 um, strain -2.48079 mV
+[drive] cycle 21/70: -100 nA at t = 12900.14 s, piezo ~49.99 V
+[13026.5 s, cycle 21/70] I -100 nA, piezo ~28.93 V, C 1.1926550 pF, gap 346.169 um, strain -2.71001 mV
+[13191.5 s, cycle 21/70] I -100 nA, piezo ~ 1.43 V, C 1.1922710 pF, gap 347.098 um, strain -3.17537 mV
+[drive] cycle 22/70: +100 nA at t = 13200.14 s, piezo ~-0.01 V
+[cycle 21/70] factor up -0.09922, down -0.13085, mean -0.11503 mV/um/V;  T setup 23.549 C, gap 346.208 um
+[13362.0 s, cycle 22/70] I +100 nA, piezo ~26.97 V, C 1.1922160 pF, gap 347.231 um, strain -2.75326 mV
+[drive] cycle 22/70: -100 nA at t = 13500.14 s, piezo ~49.99 V
+[13532.5 s, cycle 22/70] I -100 nA, piezo ~44.60 V, C 1.1928590 pF, gap 345.676 um, strain -2.43425 mV
+[13697.5 s, cycle 22/70] I -100 nA, piezo ~17.10 V, C 1.1931060 pF, gap 345.079 um, strain -2.91295 mV
+[drive] cycle 23/70: +100 nA at t = 13800.15 s, piezo ~-0.01 V
+[cycle 22/70] factor up -0.08123, down 0.05951, mean -0.01086 mV/um/V;  T setup 23.556 C, gap 346.305 um
+[13873.5 s, cycle 23/70] I +100 nA, piezo ~12.22 V, C 1.1930930 pF, gap 345.110 um, strain -3.00775 mV
+[14038.5 s, cycle 23/70] I +100 nA, piezo ~39.72 V, C 1.1934870 pF, gap 344.159 um, strain -2.53226 mV
+[drive] cycle 23/70: -100 nA at t = 14100.15 s, piezo ~49.99 V
+[14209.0 s, cycle 23/70] I -100 nA, piezo ~31.85 V, C 1.1933630 pF, gap 344.458 um, strain -2.65931 mV
+[14374.0 s, cycle 23/70] I -100 nA, piezo ~ 4.35 V, C 1.1931890 pF, gap 344.878 um, strain -3.12790 mV
+[drive] cycle 24/70: +100 nA at t = 14400.15 s, piezo ~-0.01 V
+[cycle 23/70] factor up -0.11431, down -0.16361, mean -0.13896 mV/um/V;  T setup 23.556 C, gap 344.534 um
+[14550.0 s, cycle 24/70] I +100 nA, piezo ~24.97 V, C 1.1935760 pF, gap 343.944 um, strain -2.78966 mV
+[drive] cycle 24/70: -100 nA at t = 14700.16 s, piezo ~49.99 V
+[14720.5 s, cycle 24/70] I -100 nA, piezo ~46.60 V, C 1.1938500 pF, gap 343.283 um, strain -2.39810 mV
+[14885.5 s, cycle 24/70] I -100 nA, piezo ~19.10 V, C 1.1931790 pF, gap 344.903 um, strain -2.87960 mV
+[drive] cycle 25/70: +100 nA at t = 15000.16 s, piezo ~-0.01 V
+[cycle 24/70] factor up -0.12096, down -0.09130, mean -0.10613 mV/um/V;  T setup 23.557 C, gap 344.166 um
+[15061.5 s, cycle 25/70] I +100 nA, piezo ~10.22 V, C 1.1930710 pF, gap 345.163 um, strain -3.04193 mV
+[15226.5 s, cycle 25/70] I +100 nA, piezo ~37.72 V, C 1.1937250 pF, gap 343.585 um, strain -2.56809 mV
+[drive] cycle 25/70: -100 nA at t = 15300.16 s, piezo ~49.99 V
+[15397.0 s, cycle 25/70] I -100 nA, piezo ~33.85 V, C 1.1934170 pF, gap 344.328 um, strain -2.62464 mV
+[15562.0 s, cycle 25/70] I -100 nA, piezo ~ 6.35 V, C 1.1930480 pF, gap 345.219 um, strain -3.09460 mV
+[drive] cycle 26/70: +100 nA at t = 15600.17 s, piezo ~-0.01 V
+[cycle 25/70] factor up -0.09959, down -0.12468, mean -0.11214 mV/um/V;  T setup 23.549 C, gap 344.410 um
+[15738.0 s, cycle 26/70] I +100 nA, piezo ~22.96 V, C 1.1933810 pF, gap 344.415 um, strain -2.82475 mV
+[drive] cycle 26/70: -100 nA at t = 15900.17 s, piezo ~49.99 V
+[15908.5 s, cycle 26/70] I -100 nA, piezo ~48.60 V, C 1.1936370 pF, gap 343.797 um, strain -2.36272 mV
+[16073.5 s, cycle 26/70] I -100 nA, piezo ~21.10 V, C 1.1933810 pF, gap 344.415 um, strain -2.84644 mV
+[drive] cycle 27/70: +100 nA at t = 16200.17 s, piezo ~-0.01 V
+[cycle 26/70] factor up -0.10013, down -0.15011, mean -0.12512 mV/um/V;  T setup 23.557 C, gap 344.422 um
+[16244.0 s, cycle 27/70] I +100 nA, piezo ~ 7.30 V, C 1.1933030 pF, gap 344.603 um, strain -3.09153 mV
+[16409.0 s, cycle 27/70] I +100 nA, piezo ~34.80 V, C 1.1933280 pF, gap 344.543 um, strain -2.61913 mV
+[drive] cycle 27/70: -100 nA at t = 16500.18 s, piezo ~49.99 V
+[16579.5 s, cycle 27/70] I -100 nA, piezo ~36.77 V, C 1.1934410 pF, gap 344.270 um, strain -2.57396 mV
+[16744.5 s, cycle 27/70] I -100 nA, piezo ~ 9.27 V, C 1.1928490 pF, gap 345.700 um, strain -3.04614 mV
+[drive] cycle 28/70: +100 nA at t = 16800.18 s, piezo ~-0.01 V
+[cycle 27/70] factor up -0.11156, down -0.10355, mean -0.10755 mV/um/V;  T setup 23.551 C, gap 344.804 um
+[16915.0 s, cycle 28/70] I +100 nA, piezo ~19.13 V, C 1.1931080 pF, gap 345.074 um, strain -2.89097 mV
+[17080.0 s, cycle 28/70] I +100 nA, piezo ~46.63 V, C 1.1934380 pF, gap 344.277 um, strain -2.41222 mV
+[drive] cycle 28/70: -100 nA at t = 17100.18 s, piezo ~49.99 V
+[17256.0 s, cycle 28/70] I -100 nA, piezo ~24.02 V, C 1.1934760 pF, gap 344.185 um, strain -2.79626 mV
+[drive] cycle 29/70: +100 nA at t = 17400.19 s, piezo ~-0.01 V
+[cycle 28/70] factor up -0.11814, down -0.13880, mean -0.12847 mV/um/V;  T setup 23.550 C, gap 344.569 um
+[17426.5 s, cycle 29/70] I +100 nA, piezo ~ 4.38 V, C 1.1932980 pF, gap 344.615 um, strain -3.14003 mV
+[17591.5 s, cycle 29/70] I +100 nA, piezo ~31.88 V, C 1.1936670 pF, gap 343.725 um, strain -2.67102 mV
+[drive] cycle 29/70: -100 nA at t = 17700.19 s, piezo ~49.99 V
+[17767.5 s, cycle 29/70] I -100 nA, piezo ~38.77 V, C 1.1938000 pF, gap 343.404 um, strain -2.53882 mV
+[17932.5 s, cycle 29/70] I -100 nA, piezo ~11.27 V, C 1.1934660 pF, gap 344.210 um, strain -3.01283 mV
+[drive] cycle 30/70: +100 nA at t = 18000.19 s, piezo ~-0.01 V
+[cycle 29/70] factor up -0.11445, down -0.09426, mean -0.10435 mV/um/V;  T setup 23.554 C, gap 344.017 um
+[18103.0 s, cycle 30/70] I +100 nA, piezo ~17.13 V, C 1.1935530 pF, gap 344.000 um, strain -2.92547 mV
+[18268.0 s, cycle 30/70] I +100 nA, piezo ~44.63 V, C 1.1936350 pF, gap 343.802 um, strain -2.44686 mV
+[drive] cycle 30/70: -100 nA at t = 18300.20 s, piezo ~49.99 V
+[18444.0 s, cycle 30/70] I -100 nA, piezo ~26.02 V, C 1.1934020 pF, gap 344.364 um, strain -2.76127 mV
+[drive] cycle 31/70: +100 nA at t = 18600.20 s, piezo ~-0.01 V
+[cycle 30/70] factor up -0.21224, down -0.15630, mean -0.18427 mV/um/V;  T setup 23.550 C, gap 344.058 um
+[18614.5 s, cycle 31/70] I +100 nA, piezo ~ 2.37 V, C 1.1933080 pF, gap 344.591 um, strain -3.17408 mV
+[18779.5 s, cycle 31/70] I +100 nA, piezo ~29.87 V, C 1.1933900 pF, gap 344.393 um, strain -2.70586 mV
+[drive] cycle 31/70: -100 nA at t = 18900.20 s, piezo ~49.99 V
+[18955.5 s, cycle 31/70] I -100 nA, piezo ~40.77 V, C 1.1935360 pF, gap 344.041 um, strain -2.50375 mV
+[19120.5 s, cycle 31/70] I -100 nA, piezo ~13.27 V, C 1.1931370 pF, gap 345.004 um, strain -2.98020 mV
+[drive] cycle 32/70: +100 nA at t = 19200.21 s, piezo ~-0.01 V
+[cycle 31/70] factor up -0.18538, down -0.11717, mean -0.15127 mV/um/V;  T setup 23.546 C, gap 344.454 um
+[19291.0 s, cycle 32/70] I +100 nA, piezo ~15.12 V, C 1.1932180 pF, gap 344.808 um, strain -2.96035 mV
+[19456.0 s, cycle 32/70] I +100 nA, piezo ~42.62 V, C 1.1936030 pF, gap 343.879 um, strain -2.48292 mV
+[drive] cycle 32/70: -100 nA at t = 19500.21 s, piezo ~49.99 V
+[19626.5 s, cycle 32/70] I -100 nA, piezo ~28.94 V, C 1.1934470 pF, gap 344.255 um, strain -2.71177 mV
+[19791.5 s, cycle 32/70] I -100 nA, piezo ~ 1.44 V, C 1.1930510 pF, gap 345.212 um, strain -3.17722 mV
+[drive] cycle 33/70: +100 nA at t = 19800.21 s, piezo ~-0.01 V
+[cycle 32/70] factor up -0.10264, down -0.12592, mean -0.11428 mV/um/V;  T setup 23.538 C, gap 344.472 um
+[19962.0 s, cycle 33/70] I +100 nA, piezo ~26.95 V, C 1.1933050 pF, gap 344.598 um, strain -2.75602 mV
+[drive] cycle 33/70: -100 nA at t = 20100.22 s, piezo ~49.99 V
+[20132.5 s, cycle 33/70] I -100 nA, piezo ~44.61 V, C 1.1936120 pF, gap 343.857 um, strain -2.43524 mV
+[20297.5 s, cycle 33/70] I -100 nA, piezo ~17.11 V, C 1.1932820 pF, gap 344.654 um, strain -2.91579 mV
+[drive] cycle 34/70: +100 nA at t = 20400.22 s, piezo ~-0.01 V
+[cycle 33/70] factor up -0.12208, down -0.14273, mean -0.13241 mV/um/V;  T setup 23.552 C, gap 344.489 um
+[20473.5 s, cycle 34/70] I +100 nA, piezo ~12.20 V, C 1.1933660 pF, gap 344.451 um, strain -3.00943 mV
+[20638.5 s, cycle 34/70] I +100 nA, piezo ~39.70 V, C 1.1936360 pF, gap 343.799 um, strain -2.53439 mV
+[drive] cycle 34/70: -100 nA at t = 20700.22 s, piezo ~49.99 V
+[20809.0 s, cycle 34/70] I -100 nA, piezo ~31.86 V, C 1.1935670 pF, gap 343.966 um, strain -2.66083 mV
+[20974.0 s, cycle 34/70] I -100 nA, piezo ~ 4.36 V, C 1.1943980 pF, gap 341.963 um, strain -3.12796 mV
+[drive] cycle 35/70: +100 nA at t = 21000.23 s, piezo ~-0.01 V
+[cycle 34/70] factor up -0.14437, down 0.04040, mean -0.05198 mV/um/V;  T setup 23.559 C, gap 343.661 um
+[21150.0 s, cycle 35/70] I +100 nA, piezo ~24.95 V, C 1.1946940 pF, gap 341.250 um, strain -2.79136 mV
+[drive] cycle 35/70: -100 nA at t = 21300.23 s, piezo ~49.99 V
+[21320.5 s, cycle 35/70] I -100 nA, piezo ~46.61 V, C 1.1949980 pF, gap 340.519 um, strain -2.39954 mV
+[21485.5 s, cycle 35/70] I -100 nA, piezo ~19.11 V, C 1.1946180 pF, gap 341.433 um, strain -2.88150 mV
+[drive] cycle 36/70: +100 nA at t = 21600.23 s, piezo ~-0.01 V
+[cycle 35/70] factor up -0.12804, down -0.12738, mean -0.12771 mV/um/V;  T setup 23.564 C, gap 341.240 um
+[21661.5 s, cycle 36/70] I +100 nA, piezo ~10.20 V, C 1.1944970 pF, gap 341.724 um, strain -3.04353 mV
+[21826.5 s, cycle 36/70] I +100 nA, piezo ~37.70 V, C 1.1948920 pF, gap 340.774 um, strain -2.56999 mV
+[drive] cycle 36/70: -100 nA at t = 21900.23 s, piezo ~49.99 V
+[21997.0 s, cycle 36/70] I -100 nA, piezo ~33.86 V, C 1.1948150 pF, gap 340.959 um, strain -2.62547 mV
+[22162.0 s, cycle 36/70] I -100 nA, piezo ~ 6.36 V, C 1.1944410 pF, gap 341.859 um, strain -3.09595 mV
+[drive] cycle 37/70: +100 nA at t = 22200.24 s, piezo ~-0.01 V
+[cycle 36/70] factor up -0.12520, down -0.12577, mean -0.12549 mV/um/V;  T setup 23.555 C, gap 341.227 um
+[22338.0 s, cycle 37/70] I +100 nA, piezo ~22.95 V, C 1.1946820 pF, gap 341.279 um, strain -2.82637 mV
+[drive] cycle 37/70: -100 nA at t = 22500.24 s, piezo ~49.99 V
+[22508.5 s, cycle 37/70] I -100 nA, piezo ~48.61 V, C 1.1950260 pF, gap 340.452 um, strain -2.36334 mV
+[22673.5 s, cycle 37/70] I -100 nA, piezo ~21.11 V, C 1.1946350 pF, gap 341.392 um, strain -2.84708 mV
+[drive] cycle 38/70: +100 nA at t = 22800.24 s, piezo ~-0.01 V
+[cycle 37/70] factor up -0.12987, down -0.13445, mean -0.13216 mV/um/V;  T setup 23.558 C, gap 341.226 um
+[22844.0 s, cycle 38/70] I +100 nA, piezo ~ 7.28 V, C 1.1944850 pF, gap 341.753 um, strain -3.09284 mV
+[23009.0 s, cycle 38/70] I +100 nA, piezo ~34.78 V, C 1.1948490 pF, gap 340.877 um, strain -2.62112 mV
+[drive] cycle 38/70: -100 nA at t = 23100.25 s, piezo ~49.99 V
+[23179.5 s, cycle 38/70] I -100 nA, piezo ~36.78 V, C 1.1948370 pF, gap 340.906 um, strain -2.57369 mV
+[23344.5 s, cycle 38/70] I -100 nA, piezo ~ 9.28 V, C 1.1945060 pF, gap 341.703 um, strain -3.04773 mV
+[drive] cycle 39/70: +100 nA at t = 23400.25 s, piezo ~-0.01 V
+[cycle 38/70] factor up -0.13756, down -0.14333, mean -0.14044 mV/um/V;  T setup 23.552 C, gap 341.217 um
+[23515.0 s, cycle 39/70] I +100 nA, piezo ~19.11 V, C 1.1946670 pF, gap 341.315 um, strain -2.89171 mV
+[23680.0 s, cycle 39/70] I +100 nA, piezo ~46.61 V, C 1.1950270 pF, gap 340.449 um, strain -2.41173 mV
+[drive] cycle 39/70: -100 nA at t = 23700.25 s, piezo ~49.99 V
+[23856.0 s, cycle 39/70] I -100 nA, piezo ~24.03 V, C 1.1947070 pF, gap 341.219 um, strain -2.79666 mV
+[drive] cycle 40/70: +100 nA at t = 24000.26 s, piezo ~-0.01 V
+[cycle 39/70] factor up -0.13542, down -0.13770, mean -0.13656 mV/um/V;  T setup 23.571 C, gap 341.170 um
+[24026.5 s, cycle 40/70] I +100 nA, piezo ~ 4.36 V, C 1.1944720 pF, gap 341.785 um, strain -3.14172 mV
+[24191.5 s, cycle 40/70] I +100 nA, piezo ~31.86 V, C 1.1948190 pF, gap 340.950 um, strain -2.67222 mV
+[drive] cycle 40/70: -100 nA at t = 24300.26 s, piezo ~49.99 V
+[24367.5 s, cycle 40/70] I -100 nA, piezo ~38.78 V, C 1.1949100 pF, gap 340.731 um, strain -2.53941 mV
+[24532.5 s, cycle 40/70] I -100 nA, piezo ~11.28 V, C 1.1945560 pF, gap 341.582 um, strain -3.01390 mV
+[drive] cycle 41/70: +100 nA at t = 24600.26 s, piezo ~-0.01 V
+[cycle 40/70] factor up -0.13711, down -0.13731, mean -0.13721 mV/um/V;  T setup 23.566 C, gap 341.167 um
+[24703.0 s, cycle 41/70] I +100 nA, piezo ~17.11 V, C 1.1946140 pF, gap 341.443 um, strain -2.92638 mV
+[24868.0 s, cycle 41/70] I +100 nA, piezo ~44.61 V, C 1.1950090 pF, gap 340.493 um, strain -2.44878 mV
+[drive] cycle 41/70: -100 nA at t = 24900.27 s, piezo ~49.99 V
+[25044.0 s, cycle 41/70] I -100 nA, piezo ~26.03 V, C 1.1947440 pF, gap 341.130 um, strain -2.76176 mV
+[drive] cycle 42/70: +100 nA at t = 25200.27 s, piezo ~-0.01 V
+[cycle 41/70] factor up -0.12967, down -0.13001, mean -0.12984 mV/um/V;  T setup 23.571 C, gap 341.163 um
+[25214.5 s, cycle 42/70] I +100 nA, piezo ~ 2.36 V, C 1.1944260 pF, gap 341.895 um, strain -3.17438 mV
+[25379.5 s, cycle 42/70] I +100 nA, piezo ~29.86 V, C 1.1947920 pF, gap 341.015 um, strain -2.70705 mV
+[drive] cycle 42/70: -100 nA at t = 25500.27 s, piezo ~49.99 V
+[25550.0 s, cycle 42/70] I -100 nA, piezo ~41.70 V, C 1.1949650 pF, gap 340.598 um, strain -2.48823 mV
+[25715.0 s, cycle 42/70] I -100 nA, piezo ~14.20 V, C 1.1945870 pF, gap 341.508 um, strain -2.96526 mV
+[drive] cycle 43/70: +100 nA at t = 25800.28 s, piezo ~-0.02 V
+[cycle 42/70] factor up -0.12726, down -0.12692, mean -0.12709 mV/um/V;  T setup 23.568 C, gap 341.159 um
+[25885.5 s, cycle 43/70] I +100 nA, piezo ~14.19 V, C 1.1945730 pF, gap 341.541 um, strain -2.97545 mV
+[26050.5 s, cycle 43/70] I +100 nA, piezo ~41.69 V, C 1.1949770 pF, gap 340.570 um, strain -2.50066 mV
+[drive] cycle 43/70: -100 nA at t = 26100.28 s, piezo ~49.99 V
+[26221.0 s, cycle 43/70] I -100 nA, piezo ~29.86 V, C 1.1948210 pF, gap 340.945 um, strain -2.69678 mV
+[26386.0 s, cycle 43/70] I -100 nA, piezo ~ 2.36 V, C 1.1944240 pF, gap 341.900 um, strain -3.16234 mV
+[drive] cycle 44/70: +100 nA at t = 26400.28 s, piezo ~-0.02 V
+[cycle 43/70] factor up -0.12436, down -0.12674, mean -0.12555 mV/um/V;  T setup 23.563 C, gap 341.147 um
+[26556.5 s, cycle 44/70] I +100 nA, piezo ~26.02 V, C 1.1947470 pF, gap 341.123 um, strain -2.77370 mV
+[drive] cycle 44/70: -100 nA at t = 26700.29 s, piezo ~49.98 V
+[26727.0 s, cycle 44/70] I -100 nA, piezo ~45.53 V, C 1.1950220 pF, gap 340.461 um, strain -2.41981 mV
+[26892.0 s, cycle 44/70] I -100 nA, piezo ~18.03 V, C 1.1946330 pF, gap 341.397 um, strain -2.89969 mV
+[drive] cycle 45/70: +100 nA at t = 27000.29 s, piezo ~-0.02 V
+[cycle 44/70] factor up -0.12225, down -0.12988, mean -0.12607 mV/um/V;  T setup 23.531 C, gap 341.162 um
+[27068.0 s, cycle 45/70] I +100 nA, piezo ~11.27 V, C 1.1945560 pF, gap 341.582 um, strain -3.02586 mV
+[27233.0 s, cycle 45/70] I +100 nA, piezo ~38.77 V, C 1.1949520 pF, gap 340.630 um, strain -2.55200 mV
+[drive] cycle 45/70: -100 nA at t = 27300.29 s, piezo ~49.98 V
+[27403.5 s, cycle 45/70] I -100 nA, piezo ~32.78 V, C 1.1948770 pF, gap 340.810 um, strain -2.64567 mV
+[27568.5 s, cycle 45/70] I -100 nA, piezo ~ 5.28 V, C 1.1944850 pF, gap 341.753 um, strain -3.11483 mV
+[drive] cycle 46/70: +100 nA at t = 27600.30 s, piezo ~-0.02 V
+[cycle 45/70] factor up -0.11954, down -0.12754, mean -0.12354 mV/um/V;  T setup 23.553 C, gap 341.100 um
+[27744.5 s, cycle 46/70] I +100 nA, piezo ~24.02 V, C 1.1947440 pF, gap 341.130 um, strain -2.80827 mV
+[drive] cycle 46/70: -100 nA at t = 27900.30 s, piezo ~49.98 V
+[27915.0 s, cycle 46/70] I -100 nA, piezo ~47.53 V, C 1.1950790 pF, gap 340.324 um, strain -2.38449 mV
+[28080.0 s, cycle 46/70] I -100 nA, piezo ~20.03 V, C 1.1946690 pF, gap 341.310 um, strain -2.86577 mV
+[drive] cycle 47/70: +100 nA at t = 28200.30 s, piezo ~-0.02 V
+[cycle 46/70] factor up -0.12725, down -0.12633, mean -0.12679 mV/um/V;  T setup 23.568 C, gap 341.088 um
+[28256.0 s, cycle 47/70] I +100 nA, piezo ~ 9.27 V, C 1.1945520 pF, gap 341.592 um, strain -3.05947 mV
+[28421.0 s, cycle 47/70] I +100 nA, piezo ~36.77 V, C 1.1949430 pF, gap 340.651 um, strain -2.58729 mV
+[drive] cycle 47/70: -100 nA at t = 28500.31 s, piezo ~49.98 V
+[28591.5 s, cycle 47/70] I -100 nA, piezo ~34.78 V, C 1.1948970 pF, gap 340.762 um, strain -2.61049 mV
+[28756.5 s, cycle 47/70] I -100 nA, piezo ~ 7.28 V, C 1.1945110 pF, gap 341.691 um, strain -3.08082 mV
+[drive] cycle 48/70: +100 nA at t = 28800.31 s, piezo ~-0.02 V
+[cycle 47/70] factor up -0.12681, down -0.12746, mean -0.12713 mV/um/V;  T setup 23.576 C, gap 341.076 um
+[28927.0 s, cycle 48/70] I +100 nA, piezo ~21.10 V, C 1.1947170 pF, gap 341.195 um, strain -2.85870 mV
+[29092.0 s, cycle 48/70] I +100 nA, piezo ~48.60 V, C 1.1951010 pF, gap 340.272 um, strain -2.37903 mV
+[drive] cycle 48/70: -100 nA at t = 29100.31 s, piezo ~49.98 V
+[29262.5 s, cycle 48/70] I -100 nA, piezo ~22.95 V, C 1.1947430 pF, gap 341.132 um, strain -2.81677 mV
+[drive] cycle 49/70: +100 nA at t = 29400.32 s, piezo ~-0.02 V
+[cycle 48/70] factor up -0.12879, down -0.12507, mean -0.12693 mV/um/V;  T setup 23.582 C, gap 341.063 um
+[29433.0 s, cycle 49/70] I +100 nA, piezo ~ 5.43 V, C 1.1944980 pF, gap 341.722 um, strain -3.12375 mV
+[29598.0 s, cycle 49/70] I +100 nA, piezo ~32.93 V, C 1.1948730 pF, gap 340.820 um, strain -2.65447 mV
+[drive] cycle 49/70: -100 nA at t = 29700.32 s, piezo ~49.98 V
+[29768.5 s, cycle 49/70] I -100 nA, piezo ~38.62 V, C 1.1949570 pF, gap 340.618 um, strain -2.54291 mV
+[29933.5 s, cycle 49/70] I -100 nA, piezo ~11.12 V, C 1.1945670 pF, gap 341.556 um, strain -3.01733 mV
+[drive] cycle 50/70: +100 nA at t = 30000.32 s, piezo ~-0.02 V
+[cycle 49/70] factor up -0.12918, down -0.12794, mean -0.12856 mV/um/V;  T setup 23.567 C, gap 341.082 um
+[30104.0 s, cycle 50/70] I +100 nA, piezo ~17.26 V, C 1.1946630 pF, gap 341.325 um, strain -2.92464 mV
+[30269.0 s, cycle 50/70] I +100 nA, piezo ~44.76 V, C 1.1950530 pF, gap 340.387 um, strain -2.44680 mV
+[drive] cycle 50/70: -100 nA at t = 30300.33 s, piezo ~49.98 V
+[30445.0 s, cycle 50/70] I -100 nA, piezo ~25.87 V, C 1.1947930 pF, gap 341.012 um, strain -2.76692 mV
+[drive] cycle 51/70: +100 nA at t = 30600.33 s, piezo ~-0.02 V
+[cycle 50/70] factor up -0.12672, down -0.13185, mean -0.12928 mV/um/V;  T setup 23.578 C, gap 341.061 um
+[30615.5 s, cycle 51/70] I +100 nA, piezo ~ 2.51 V, C 1.1944820 pF, gap 341.761 um, strain -3.17345 mV
+[30780.5 s, cycle 51/70] I +100 nA, piezo ~30.01 V, C 1.1948440 pF, gap 340.889 um, strain -2.70527 mV
+[drive] cycle 51/70: -100 nA at t = 30900.33 s, piezo ~49.98 V
+[30956.5 s, cycle 51/70] I -100 nA, piezo ~40.62 V, C 1.1949830 pF, gap 340.555 um, strain -2.50816 mV
+[31121.5 s, cycle 51/70] I -100 nA, piezo ~13.12 V, C 1.1946140 pF, gap 341.443 um, strain -2.98447 mV
+[drive] cycle 52/70: +100 nA at t = 31200.34 s, piezo ~-0.02 V
+[cycle 51/70] factor up -0.12934, down -0.12879, mean -0.12906 mV/um/V;  T setup 23.572 C, gap 341.052 um
+[31292.0 s, cycle 52/70] I +100 nA, piezo ~15.26 V, C 1.1946420 pF, gap 341.375 um, strain -2.95836 mV
+[31457.0 s, cycle 52/70] I +100 nA, piezo ~42.76 V, C 1.1950220 pF, gap 340.461 um, strain -2.48244 mV
+[drive] cycle 52/70: -100 nA at t = 31500.34 s, piezo ~49.98 V
+[31633.0 s, cycle 52/70] I -100 nA, piezo ~27.87 V, C 1.1948240 pF, gap 340.938 um, strain -2.73246 mV
+[drive] cycle 53/70: +100 nA at t = 31800.34 s, piezo ~-0.02 V
+[cycle 52/70] factor up -0.12800, down -0.12578, mean -0.12689 mV/um/V;  T setup 23.573 C, gap 341.059 um
+[31802.9 s, cycle 53/70] I +100 nA, piezo ~ 0.40 V, C 1.1944510 pF, gap 341.835 um, strain -3.20865 mV
+[31968.5 s, cycle 53/70] I +100 nA, piezo ~28.01 V, C 1.1948290 pF, gap 340.926 um, strain -2.73957 mV
+[drive] cycle 53/70: -100 nA at t = 32100.35 s, piezo ~49.98 V
+[32139.0 s, cycle 53/70] I -100 nA, piezo ~43.54 V, C 1.1950370 pF, gap 340.425 um, strain -2.45622 mV
+[32304.0 s, cycle 53/70] I -100 nA, piezo ~16.04 V, C 1.1946600 pF, gap 341.332 um, strain -2.93532 mV
+[drive] cycle 54/70: +100 nA at t = 32400.35 s, piezo ~-0.02 V
+[cycle 53/70] factor up -0.12751, down -0.13244, mean -0.12997 mV/um/V;  T setup 23.579 C, gap 341.038 um
+[32474.5 s, cycle 54/70] I +100 nA, piezo ~12.34 V, C 1.1946060 pF, gap 341.462 um, strain -3.00846 mV
+[32639.5 s, cycle 54/70] I +100 nA, piezo ~39.84 V, C 1.1949920 pF, gap 340.534 um, strain -2.53406 mV
+[drive] cycle 54/70: -100 nA at t = 32700.35 s, piezo ~49.98 V
+[32810.0 s, cycle 54/70] I -100 nA, piezo ~31.70 V, C 1.1948890 pF, gap 340.781 um, strain -2.66618 mV
+[32975.0 s, cycle 54/70] I -100 nA, piezo ~ 4.21 V, C 1.1944930 pF, gap 341.734 um, strain -3.13307 mV
+[drive] cycle 55/70: +100 nA at t = 33000.36 s, piezo ~-0.02 V
+[cycle 54/70] factor up -0.12750, down -0.12735, mean -0.12742 mV/um/V;  T setup 23.581 C, gap 341.026 um
+[33145.5 s, cycle 55/70] I +100 nA, piezo ~24.17 V, C 1.1947660 pF, gap 341.077 um, strain -2.80617 mV
+[drive] cycle 55/70: -100 nA at t = 33300.36 s, piezo ~49.98 V
+[33316.0 s, cycle 55/70] I -100 nA, piezo ~47.37 V, C 1.1950950 pF, gap 340.286 um, strain -2.38803 mV
+[33481.0 s, cycle 55/70] I -100 nA, piezo ~19.87 V, C 1.1947220 pF, gap 341.183 um, strain -2.86968 mV
+[drive] cycle 56/70: +100 nA at t = 33600.36 s, piezo ~-0.02 V
+[cycle 55/70] factor up -0.12690, down -0.12941, mean -0.12815 mV/um/V;  T setup 23.579 C, gap 341.028 um
+[33657.0 s, cycle 56/70] I +100 nA, piezo ~ 9.42 V, C 1.1945750 pF, gap 341.537 um, strain -3.05725 mV
+[33822.0 s, cycle 56/70] I +100 nA, piezo ~36.92 V, C 1.1949710 pF, gap 340.584 um, strain -2.58509 mV
+[drive] cycle 56/70: -100 nA at t = 33900.37 s, piezo ~49.98 V
+[33992.5 s, cycle 56/70] I -100 nA, piezo ~34.62 V, C 1.1949000 pF, gap 340.755 um, strain -2.61432 mV
+[34157.5 s, cycle 56/70] I -100 nA, piezo ~ 7.12 V, C 1.1945310 pF, gap 341.643 um, strain -3.08473 mV
+[drive] cycle 57/70: +100 nA at t = 34200.37 s, piezo ~-0.02 V
+[cycle 56/70] factor up -0.12641, down -0.12808, mean -0.12724 mV/um/V;  T setup 23.579 C, gap 341.018 um
+[34333.5 s, cycle 57/70] I +100 nA, piezo ~22.17 V, C 1.1947550 pF, gap 341.104 um, strain -2.84162 mV
+[drive] cycle 57/70: -100 nA at t = 34500.37 s, piezo ~49.98 V
+[34502.9 s, cycle 57/70] I -100 nA, piezo ~49.56 V, C 1.1951360 pF, gap 340.187 um, strain -2.34904 mV
+[34669.0 s, cycle 57/70] I -100 nA, piezo ~21.87 V, C 1.1947632 pF, gap 341.084 um, strain -2.83675 mV
+[drive] cycle 58/70: +100 nA at t = 34800.38 s, piezo ~-0.02 V
+[cycle 57/70] factor up -0.12724, down -0.12932, mean -0.12828 mV/um/V;  T setup 23.583 C, gap 340.998 um
+[34845.0 s, cycle 58/70] I +100 nA, piezo ~ 7.42 V, C 1.1945500 pF, gap 341.597 um, strain -3.09173 mV
+[35010.0 s, cycle 58/70] I +100 nA, piezo ~34.92 V, C 1.1949340 pF, gap 340.673 um, strain -2.62040 mV
+[drive] cycle 58/70: -100 nA at t = 35100.38 s, piezo ~49.98 V
+[35180.5 s, cycle 58/70] I -100 nA, piezo ~36.62 V, C 1.1949560 pF, gap 340.620 um, strain -2.57919 mV
+[35345.5 s, cycle 58/70] I -100 nA, piezo ~ 9.12 V, C 1.1945800 pF, gap 341.525 um, strain -3.05122 mV
+[drive] cycle 59/70: +100 nA at t = 35400.38 s, piezo ~-0.02 V
+[cycle 58/70] factor up -0.12710, down -0.13045, mean -0.12877 mV/um/V;  T setup 23.574 C, gap 341.001 um
+[35516.0 s, cycle 59/70] I +100 nA, piezo ~19.25 V, C 1.1947300 pF, gap 341.164 um, strain -2.89200 mV
+[35681.0 s, cycle 59/70] I +100 nA, piezo ~46.75 V, C 1.1951320 pF, gap 340.197 um, strain -2.41330 mV
+[drive] cycle 59/70: -100 nA at t = 35700.38 s, piezo ~49.98 V
+[35851.5 s, cycle 59/70] I -100 nA, piezo ~24.79 V, C 1.1948250 pF, gap 340.935 um, strain -2.78678 mV
+[drive] cycle 60/70: +100 nA at t = 36000.39 s, piezo ~-0.02 V
+[cycle 59/70] factor up -0.12561, down -0.13270, mean -0.12916 mV/um/V;  T setup 23.576 C, gap 340.951 um
+[36022.0 s, cycle 60/70] I +100 nA, piezo ~ 3.58 V, C 1.1945250 pF, gap 341.657 um, strain -3.15623 mV
+[36187.0 s, cycle 60/70] I +100 nA, piezo ~31.08 V, C 1.1948910 pF, gap 340.776 um, strain -2.68669 mV
+[drive] cycle 60/70: -100 nA at t = 36300.39 s, piezo ~49.98 V
+[36357.5 s, cycle 60/70] I -100 nA, piezo ~40.46 V, C 1.1950320 pF, gap 340.437 um, strain -2.51221 mV
+[36522.5 s, cycle 60/70] I -100 nA, piezo ~12.96 V, C 1.1946640 pF, gap 341.323 um, strain -2.98871 mV
+[drive] cycle 61/70: +100 nA at t = 36600.39 s, piezo ~-0.02 V
+[cycle 60/70] factor up -0.13069, down -0.13532, mean -0.13300 mV/um/V;  T setup 23.575 C, gap 340.948 um
+[36693.0 s, cycle 61/70] I +100 nA, piezo ~15.41 V, C 1.1946880 pF, gap 341.265 um, strain -2.95715 mV
+[36858.0 s, cycle 61/70] I +100 nA, piezo ~42.91 V, C 1.1950660 pF, gap 340.356 um, strain -2.48038 mV
+[drive] cycle 61/70: -100 nA at t = 36900.40 s, piezo ~49.98 V
+[37034.0 s, cycle 61/70] I -100 nA, piezo ~27.71 V, C 1.1948600 pF, gap 340.851 um, strain -2.73589 mV
+[drive] cycle 62/70: +100 nA at t = 37200.40 s, piezo ~-0.02 V
+[cycle 61/70] factor up -0.13803, down -0.13820, mean -0.13811 mV/um/V;  T setup 23.577 C, gap 340.946 um
+[37202.9 s, cycle 62/70] I +100 nA, piezo ~ 0.40 V, C 1.1945250 pF, gap 341.657 um, strain -3.21020 mV
+[37369.5 s, cycle 62/70] I +100 nA, piezo ~28.16 V, C 1.1948490 pF, gap 340.877 um, strain -2.73859 mV
+[drive] cycle 62/70: -100 nA at t = 37500.40 s, piezo ~49.98 V
+[37545.5 s, cycle 62/70] I -100 nA, piezo ~42.46 V, C 1.1950500 pF, gap 340.394 um, strain -2.47624 mV
+[37710.5 s, cycle 62/70] I -100 nA, piezo ~14.96 V, C 1.1946880 pF, gap 341.265 um, strain -2.95401 mV
+[drive] cycle 63/70: +100 nA at t = 37800.41 s, piezo ~-0.02 V
+[cycle 62/70] factor up -0.13832, down -0.13693, mean -0.13763 mV/um/V;  T setup 23.581 C, gap 340.951 um
+[37881.0 s, cycle 63/70] I +100 nA, piezo ~13.41 V, C 1.1946850 pF, gap 341.272 um, strain -2.99165 mV
+[38046.0 s, cycle 63/70] I +100 nA, piezo ~40.91 V, C 1.1950290 pF, gap 340.445 um, strain -2.51541 mV
+[drive] cycle 63/70: -100 nA at t = 38100.41 s, piezo ~49.98 V
+[38222.0 s, cycle 63/70] I -100 nA, piezo ~29.71 V, C 1.1949000 pF, gap 340.755 um, strain -2.70145 mV
+[38387.0 s, cycle 63/70] I -100 nA, piezo ~ 2.21 V, C 1.1945310 pF, gap 341.643 um, strain -3.16738 mV
+[drive] cycle 64/70: +100 nA at t = 38400.41 s, piezo ~-0.02 V
+[cycle 63/70] factor up -0.14014, down -0.13580, mean -0.13797 mV/um/V;  T setup 23.587 C, gap 340.936 um
+[38557.5 s, cycle 64/70] I +100 nA, piezo ~26.16 V, C 1.1948630 pF, gap 340.844 um, strain -2.77326 mV
+[drive] cycle 64/70: -100 nA at t = 38700.42 s, piezo ~49.98 V
+[38728.0 s, cycle 64/70] I -100 nA, piezo ~45.38 V, C 1.1950980 pF, gap 340.279 um, strain -2.42469 mV
+[38893.0 s, cycle 64/70] I -100 nA, piezo ~17.88 V, C 1.1947360 pF, gap 341.149 um, strain -2.90523 mV
+[drive] cycle 65/70: +100 nA at t = 39000.42 s, piezo ~-0.02 V
+[cycle 64/70] factor up -0.13801, down -0.13683, mean -0.13742 mV/um/V;  T setup 23.580 C, gap 340.919 um
+[39063.5 s, cycle 65/70] I +100 nA, piezo ~10.49 V, C 1.1946600 pF, gap 341.332 um, strain -3.04138 mV
+[39228.5 s, cycle 65/70] I +100 nA, piezo ~37.99 V, C 1.1950310 pF, gap 340.440 um, strain -2.56808 mV
+[drive] cycle 65/70: -100 nA at t = 39300.42 s, piezo ~49.98 V
+[39399.0 s, cycle 65/70] I -100 nA, piezo ~33.55 V, C 1.1949270 pF, gap 340.690 um, strain -2.63400 mV
+[39564.0 s, cycle 65/70] I -100 nA, piezo ~ 6.05 V, C 1.1945810 pF, gap 341.522 um, strain -3.10422 mV
+[drive] cycle 66/70: +100 nA at t = 39600.43 s, piezo ~-0.02 V
+[cycle 65/70] factor up -0.13695, down -0.13818, mean -0.13757 mV/um/V;  T setup 23.585 C, gap 340.912 um
+[39734.5 s, cycle 66/70] I +100 nA, piezo ~22.32 V, C 1.1948120 pF, gap 340.966 um, strain -2.83998 mV
+[drive] cycle 66/70: -100 nA at t = 39900.43 s, piezo ~49.98 V
+[39902.9 s, cycle 66/70] I -100 nA, piezo ~49.56 V, C 1.1951760 pF, gap 340.091 um, strain -2.35064 mV
+[40070.0 s, cycle 66/70] I -100 nA, piezo ~21.71 V, C 1.1947910 pF, gap 341.017 um, strain -2.84017 mV
+[drive] cycle 67/70: +100 nA at t = 40200.43 s, piezo ~-0.02 V
+[cycle 66/70] factor up -0.12947, down -0.12432, mean -0.12689 mV/um/V;  T setup 23.579 C, gap 340.893 um
+[40246.0 s, cycle 67/70] I +100 nA, piezo ~ 7.57 V, C 1.1945840 pF, gap 341.515 um, strain -3.08995 mV
+[40411.0 s, cycle 67/70] I +100 nA, piezo ~35.07 V, C 1.1949710 pF, gap 340.584 um, strain -2.61931 mV
+[drive] cycle 67/70: -100 nA at t = 40500.44 s, piezo ~49.98 V
+[40581.5 s, cycle 67/70] I -100 nA, piezo ~36.46 V, C 1.1949850 pF, gap 340.550 um, strain -2.58271 mV
+[40746.5 s, cycle 67/70] I -100 nA, piezo ~ 8.96 V, C 1.1945990 pF, gap 341.479 um, strain -3.05558 mV
+[drive] cycle 68/70: +100 nA at t = 40800.44 s, piezo ~-0.02 V
+[cycle 67/70] factor up -0.12713, down -0.12330, mean -0.12522 mV/um/V;  T setup 23.581 C, gap 340.923 um
+[40922.5 s, cycle 68/70] I +100 nA, piezo ~20.32 V, C 1.1947580 pF, gap 341.096 um, strain -2.87378 mV
+[41087.5 s, cycle 68/70] I +100 nA, piezo ~47.82 V, C 1.1951430 pF, gap 340.171 um, strain -2.39524 mV
+[drive] cycle 68/70: -100 nA at t = 41100.44 s, piezo ~49.98 V
+[41258.0 s, cycle 68/70] I -100 nA, piezo ~23.72 V, C 1.1948040 pF, gap 340.986 um, strain -2.80517 mV
+[drive] cycle 69/70: +100 nA at t = 41400.45 s, piezo ~-0.02 V
+[cycle 68/70] factor up -0.12737, down -0.13779, mean -0.13258 mV/um/V;  T setup 23.583 C, gap 340.925 um
+[41434.0 s, cycle 69/70] I +100 nA, piezo ~ 5.57 V, C 1.1945730 pF, gap 341.541 um, strain -3.12391 mV
+[41599.0 s, cycle 69/70] I +100 nA, piezo ~33.07 V, C 1.1949220 pF, gap 340.702 um, strain -2.65358 mV
+[drive] cycle 69/70: -100 nA at t = 41700.45 s, piezo ~49.98 V
+[41769.5 s, cycle 69/70] I -100 nA, piezo ~38.47 V, C 1.1949890 pF, gap 340.541 um, strain -2.54759 mV
+[41934.5 s, cycle 69/70] I -100 nA, piezo ~10.97 V, C 1.1946410 pF, gap 341.378 um, strain -3.02278 mV
+[drive] cycle 70/70: +100 nA at t = 42000.45 s, piezo ~-0.03 V
+[cycle 69/70] factor up -0.13817, down -0.13944, mean -0.13881 mV/um/V;  T setup 23.602 C, gap 340.949 um
+[42105.0 s, cycle 70/70] I +100 nA, piezo ~17.40 V, C 1.1947240 pF, gap 341.178 um, strain -2.92424 mV
+[42270.0 s, cycle 70/70] I +100 nA, piezo ~44.90 V, C 1.1951010 pF, gap 340.272 um, strain -2.44669 mV
+[drive] cycle 70/70: -100 nA at t = 42300.46 s, piezo ~49.98 V
+[42440.5 s, cycle 70/70] I -100 nA, piezo ~26.63 V, C 1.1948650 pF, gap 340.839 um, strain -2.75569 mV
+[drive] cycle 70/70: +0 nA at t = 42600.46 s, piezo ~-0.03 V
+[cycle 70/70] factor up -0.13363, down -0.13930, mean -0.13646 mV/um/V;  T setup 23.586 C, gap 340.924 um
+[42611.0 s, rest after (0 A)] I +0 nA, piezo ~-0.03 V, C 1.1945250 pF, gap 341.657 um, strain -3.21043 mV
+[42776.0 s, rest after (0 A)] I +0 nA, piezo ~-0.03 V, C 1.1945090 pF, gap 341.696 um, strain -3.20986 mV
+[42941.0 s, rest after (0 A)] I +0 nA, piezo ~-0.03 V, C 1.1945240 pF, gap 341.659 um, strain -3.20966 mV
+[43106.0 s, rest after (0 A)] I +0 nA, piezo ~-0.03 V, C 1.1945500 pF, gap 341.597 um, strain -3.20981 mV
+[drive] 6220 at 0 A, output off
+[saved] C:\Users\mossbauer\Documents\mossbauer_control\scripts\HORUS_v2\calibration\piezos\cap_bridge\data\20261203_194300_capcalib_12h_readings.csv
+[readout] 7668 readings, 187 ticks skipped, 0 failed, 0 outside the curve, 0 with a bridge message
+[result] CALIBRATION FACTOR = -0.12722 mV/um/V  (strain gauge supplied 4 V; displacement > 0 = gap opens)
+[result] over 70 complete cycles: -0.12722 +/- 0.01976 (std) +/- 0.00236 (sem), range -0.18433 .. -0.01086 mV/um/V
+[result] magnitude trend +0.485 +/- 0.552 %/h over 11.50 h; vs T setup +9.63 +/- 83.88 %/K (T setup 23.50 .. 23.60 C)
+[result] piezo setpoint max 49.58 V, end -0.025 V -- discharge the piezo before the next run
+[saved] C:\Users\mossbauer\Documents\mossbauer_control\scripts\HORUS_v2\calibration\piezos\cap_bridge\data\20261203_194300_capcalib_12h_ramps.csv
+[saved] C:\Users\mossbauer\Documents\mossbauer_control\scripts\HORUS_v2\calibration\piezos\cap_bridge\data\20261203_194300_capcalib_12h_cycles.csv
+[saved] C:\Users\mossbauer\Documents\mossbauer_control\scripts\HORUS_v2\calibration\piezos\cap_bridge\data\20261203_194300_capcalib_12h_plot.png
+[saved] C:\Users\mossbauer\Documents\mossbauer_control\scripts\HORUS_v2\calibration\piezos\cap_bridge\data\20261203_194300_capcalib_12h_summary.csv
