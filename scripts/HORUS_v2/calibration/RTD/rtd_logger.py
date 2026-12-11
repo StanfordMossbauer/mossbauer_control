@@ -15,10 +15,12 @@ read, NULL in SQL). A Yoctopuce that is not plugged in at the start, or is unplu
 run, is NULL and is looked for again every YOCTO_RETRY_S (30 s): plugging it in is enough, no
 restart needed. Runs until Ctrl-C, or for --hours.
 
-The values are raw voltages, as in science_run1; there is no conversion to temperature yet.
-The dashboard divides each reading by the DC205 setpoint, which removes the sign flips:
-rtd / V_dc205 is the part that changes with temperature. (The 2182A offset, ~0.1 uV, adds
-~+/-0.5% to rtd_diff / V, alternating with the flips; it cancels over a +/- pair.)
+The values are raw voltages, as in science_run1. The dashboard divides each reading by the DC205
+setpoint, which removes the sign flips, and converts to the plate temperature T_A and to T_C - T_D
+in the query (formulas and bridge constants in rtd_temperature.py; write-up in
+temperature_conversion.md), so the conversion applies to all logged data. The progress lines here
+show the same conversion of single readings. (The 2182A offset, ~0.1 uV, adds ~+/-0.5% to
+rtd_diff / V, alternating with the flips; it cancels over a +/- pair.)
 
 Outputs (data/): <run>_readings.csv   one row per reading, written as it goes
   <run> = <stamp>_rtdcalib
@@ -27,8 +29,8 @@ MySQL (SQL_DATABASE on SQL_HOST, unless --no-sql; table created if missing):
   The database must be reachable at the start; if it drops out during the run, rows are kept
   and retried, and anything still unwritten at the end is reported (the CSV has everything).
 
-Instruments: DC205 (ASRL6; --dc205 if its USB-serial adapter got another COM number),
-Keithley 2182A (GPIB 7), Yoctopuce METEOMK2-2F75D7 (setup) and METEOMK2-2F75B1 (room), USB.
+Instruments: DC205 (ASRL9 since Dec 2026; --dc205 if its USB-serial adapter gets another COM
+number), Keithley 2182A (GPIB 7), Yoctopuce METEOMK2-2F75D7 (setup) and METEOMK2-2F75B1 (room), USB.
 At the end the DC205 is left at +VOLTAGE with the output on, the 2182A reading ch 1 continuously.
 
 Do NOT run while mossbauer_sc_general_v3.py is running (same DC205, 2182A and Yoctopuces).
@@ -44,6 +46,8 @@ import queue
 import threading
 from datetime import datetime, timezone
 
+from rtd_temperature import abs_T, diff_dT
+
 VOLTAGE = 2.0					# V, DC205 magnitude (experiment: rtd_voltage_set = 2)
 FLIP_S = 20						# s between polarity flips (experiment: rtd_switch_interval = 20)
 SETTLE_S = 1.6					# s without readings after a flip (experiment: settle_s = 1.6)
@@ -51,7 +55,7 @@ INTERVAL_S = 1.0				# s between readings (experiment: data_recording_interval = 
 VMAX = 6.0						# refuse larger DC205 voltages (self-heating)
 PRINT_EVERY = 60				# readings between progress lines
 
-DC205_ADDRESS = 'ASRL6::INSTR'
+DC205_ADDRESS = 'ASRL9::INSTR'	# COM9 (Prolific USB-serial adapter); was ASRL6 before Dec 2026
 NVM_GPIB = 7					# 2182A: ch 1 rtd_diff, ch 2 rtd_abs
 YOCTO_SETUP = 'METEOMK2-2F75D7'	# T/H/P; replaces METEOMK2-2377A2 (broken, Dec 2026) of mossbauer_sc_general_v3.py
 YOCTO_ROOM = 'METEOMK2-2F75B1'	# T_room/H_room/P_room
@@ -244,8 +248,9 @@ def run_logger(supply, nvm, yoctos, args, writer, fh, sql=None):
 					sql.put(t_utc, row)
 				n += 1
 				if n % PRINT_EVERY == 1:
+					T_A = abs_T(ab / V)
 					print(f"  t={row['t_s']:7.0f} s  {V:+g} V  rtd_diff={diff:+.4e}  rtd_abs={ab:+.4e}"
-						  f"  (rtd_abs/V {ab / V:+.5e})"
+						  f"  T_A {T_A + 273.15:.3f} K, T_C-T_D {diff_dT(diff / V, T_A) * 1e3:+.1f} mK"
 						  + (f"  T setup {row['T_setup_C']:.2f} C, room {row['T_room_C']:.2f} C" if yoctos else ""))
 			next_t += args.interval
 			delay = next_t - time.monotonic()
