@@ -129,14 +129,12 @@ class slowcontrol():
 		self.fixed_vpp= 0
 		self.fixed_sp_current = 0
 		
-  
 
 		#Scan Mode parameters;
 		self.scan_vpp_list= np.append( np.array((0.001)), np.arange(0.3,38,0.3))
 		self.block_unit_time= 300
 		self.rtd_voltage_set = 2
 		self.rtd_switch_interval = 10 
-		self.velocity_random = 0 
 		  
 		
 			
@@ -551,15 +549,9 @@ if __name__ == "__main__" :
 	slow_control.block_unit_time=300
 	
 	slow_control.fixed_vpp = 1.8
-	slow_control.fixed_sp_current= 19e-9
-	slow_control.scan_vpp_list = np.arange(0.001,38,0.3)
-	slow_control.velocity_random=1
-	if slow_control.velocity_random==1 :
-		rng = np.random.default_rng()
-		slow_control.scan_vpp_list = rng.permutation(slow_control.scan_vpp_list)
- 
- 
-	slow_control.sp_current_set = 19e-9 # linti at this resolution, otherwise need to modify control class.
+	slow_control.fixed_sp_current= 0e-9
+	slow_control.scan_vpp_list = np.linspace(0.001,13.5,12)
+	slow_control.sp_current_set = 0e-9 # linti at this resolution, otherwise need to modify control class.
 	
 	slow_control.piezo_frequency = 200
 	slow_control.camera_exposure_time = 1.6e-3
